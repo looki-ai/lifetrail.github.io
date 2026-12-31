@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeTrail Leaderboard</title>
+<meta name="description" content="LifeTrail tests how well AI agents work with months of a person's life. avg@3 and cost of 30 models on 100 public, de-identified, text-only questions.">
+<meta name="theme-color" content="#f8f6f1">
+<link rel="canonical" href="https://looki-ai.github.io/lifetrail.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LifeTrail Leaderboard">
+<meta property="og:description" content="How well do AI agents work with months of a person's life? avg@3 and cost of 30 models on 100 questions.">
+<meta property="og:url" content="https://looki-ai.github.io/lifetrail.github.io/">
+<meta property="og:image" content="https://looki-ai.github.io/lifetrail.github.io/assets/art/trail.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8f6f1'/%3E%3Cpath d='M5 21c5-7 8 4 12-3s6-6 10-8' fill='none' stroke='%23c5502b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme = localStorage.getItem('lt-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+<a class="skip-link" href="#leaderboard">Skip to content</a>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-trace" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6h1M4 12h1M4 18h1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="LifeTrail, top of page">
+    <img src="assets/logos/looki.png" alt="Looki" class="brand-logo">
+    <span class="bar" aria-hidden="true"></span>
+    <span class="wordmark">LifeTrail</span>
+  </a>
+  <nav class="nav" aria-label="Site">
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#dataset">Dataset</a>
+    <a href="#eval">Eval</a>
+    <a href="#blog">Blog</a>
+    <a href="#citation">BibTeX</a>
+    <button class="theme-btn" type="button" aria-label="Switch color theme">light</button>
+  </nav>
+</header>
+
+<main class="home" id="top">
+
+<header class="home-head">
+  <h1>LifeTrail Leaderboard</h1>
+  <p class="lead">LifeTrail evaluates how well AI agents use months of a user’s life records: what happened, what the user likes, and what they need next. Each question is a task in the standard <a href="https://docs.harborframework.com" target="_blank" rel="noopener">Harbor</a> format. We run every model three times on the same 100 questions and report avg@3.</p>
+  <p class="links">
+    <a href="https://huggingface.co/datasets/LifeTrail/LifeTrail-dataset" target="_blank" rel="noopener"><svg class="ic"><use href="#i-data"/></svg>Dataset</a>
+    <a href="https://github.com/looki-ai/LifeTrail" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg>Code</a>
+    <a href="https://huggingface.co/datasets/LifeTrail/LifeTrail-traces" target="_blank" rel="noopener"><svg class="ic"><use href="#i-trace"/></svg>Traces</a>
+    <a href="https://arxiv.org/abs/2612.09085" target="_blank" rel="noopener"><svg class="ic"><use href="#i-file"/></svg>Paper</a>
+  </p>
+</header>
+
+<section id="leaderboard">
+<figure class="chart" id="fig-scores">
+  <div class="scores"></div>
+  <figcaption><b>avg@3 by model.</b> Error bars show one standard deviation.</figcaption>
+</figure>
+<p>The strongest frontier models have nearly saturated this benchmark. Claude Opus 5.6 leads with an avg@3 of 96.7, followed by Gemini Helium (93.7) and Claude Sonnet 5.6 (93.0). It still separates open-weight models well: they range from 49.3 to 84.3, with Hy4.1 Flash (84.3) and Mistral 5 Flash (83.3) at the top.</p>
+<p>Higher cost does not always mean a higher score. Muse Ember 1.1 reaches 88.0 at $0.35 per run, while Grok 4.7 reaches 80.0 at $22.74.</p>
+<figure class="chart" id="fig-spending">
+  <div class="spending"></div>
+  <figcaption><b>avg@3 vs. cost.</b> Cost is the list price of one run. The dashed line is the Pareto frontier.</figcaption>
+</figure>
+<figure class="post-table" id="tab-results">
+  <div class="table-scroll"><table class="data results"></table></div>
+</figure>
+</section>
+
+<section>
+<h2 id="dataset">The dataset</h2>
+<p>LifeTrail follows 149 users who wore Looki L1 in daily life for up to three months. Each user’s history is a timeline of moments, such as a meal or a meeting, along with daily and weekly summaries.</p>
+<p>The public version is text only. The original photos and audio cannot be released for legal reasons, so written descriptions take their place, and names, places and contact details are replaced by placeholders such as <code>person_A</code>. For the original version, see our <a href="blog/lifetrail/">blog post</a>.</p>
+</section>
+
+<section>
+<h2 id="eval">How we built the eval</h2>
+<p>Users change their minds. Someone asks for storyboards in a cartoon style, then drops the idea a few days later. An agent that retrieves only the first request will answer from outdated evidence. We designed the eval around cases like this, where the agent has to find the right evidence before it can answer.</p>
+<p>Every question starts from a small set of evidence records. An agent drafts a multiple-choice question from them, and other models then solve it blind. If a second option also holds up, we drop the question. Users review the questions about their own preferences, and engineers verify the factual ones.</p>
+<p>The public dataset has 1,040 questions. For the leaderboard, we picked 100 that DeepSeek V4.1 Flash 1214 got wrong at least once, across four areas: memory (42), personalization (32), proactive assistance (13) and audio details (13). We hold this model out of the leaderboard because of the selection bias this introduces.</p>
+<p>At test time, the agent gets the question and up to 15 tool calls to search and read the user’s history. Records after the question’s timestamp are hidden to prevent leakage. We then check the final choice against the ground truth. To evaluate your own model, use our <a href="https://github.com/looki-ai/LifeTrail" target="_blank" rel="noopener">code</a>.</p>
+</section>
+
+<section>
+<h2 id="blog">Blog</h2>
+<a class="post-card" href="blog/lifetrail/">
+  <img src="assets/art/trail.webp" alt="" loading="lazy">
+  <span><small>December 2026</small><b>LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces</b></span>
+</a>
+</section>
+
+<section>
+<h2 id="citation">Citation</h2>
+<div class="bibtex"><button class="copy" type="button"><svg class="ic"><use href="#i-copy"/></svg><span>Copy</span></button><pre><code>@misc{wang2026lifetrail,
+  title         = {{LifeTrail}: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces},
+  author        = {Wang, Zixuan and Yue, Dayu and Gui, Yilin and Zhou, Yufeng and Liu, Bocong and Liu, Miao},
+  year          = {2026},
+  eprint        = {2612.09085},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.09085}
+}</code></pre></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <img src="assets/logos/looki.png" alt="Looki" class="foot-logo mono">
+  <img src="assets/logos/tsinghua_collegeai.png" alt="College of AI, Tsinghua University" class="foot-logo thu mono">
+  <p>The copyright of this work is held by Looki Tech Limited. Looki Tech Limited reserves the right to provide the definitive interpretation of this work and retains all rights pertaining to the release of the benchmark dataset.</p>
+</footer>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<script src="js/results.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
